@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.duckdb
+*.wal
+data/raw/
+data/processed/
+.env
+.vscode/
