@@ -62,6 +62,12 @@ Breakdown of payment methods by share of total payment value and average ticket 
 
 ![Payment Analysis](assets/payment_analysis.png)
 
+## Interactive Dashboard (Tableau Public)
+
+[![Seller Financial Insights - Tableau Public Dashboard](assets/tableau_dashboard.png)](https://public.tableau.com/app/profile/octavio.palacios/viz/SellerFinancialInsights/ExecutiveOverview)
+
+- **Live Interactive Version:** [Open in Tableau Public](https://public.tableau.com/app/profile/octavio.palacios/viz/SellerFinancialInsights/ExecutiveOverview)
+- **Key Insights:** **78.46%** of total payment volume is concentrated in credit cards, while **17.95%** of sellers drive **80% of total GMV** (with an average active seller tenure of **5.41 months**).
 ---
 
 ## Tech Stack & Data Workflow
