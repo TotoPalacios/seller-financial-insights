@@ -27,6 +27,22 @@ Marketplace growth does not mean all sellers perform equally. While a small grou
 
 ---
 
+## Product Proposal & Competitive Benchmark
+
+### 1. Competitive Context
+In Latin America, digital accounts and fintech ecosystems (such as Ualá Bis, Naranja X, and traditional banks) compete for merchant liquidity through instant settlement, remunerated balances, and working capital lines. To reduce cash-out to external bank accounts, seller account products need to solve both **settlement lag** and **idle balance yield**.
+
+### 2. Data-Driven Product Initiatives
+* **Automated Receivables Anticipation (*Adelanto de Cobros*):** With credit cards representing **78.46%** of total payment volume, merchants face deferred cash inflows. Targeting the top **17.95% of sellers (who drive 80% of GMV)** with one-click receivables anticipation addresses working capital friction for high-volume accounts.
+* **Remunerated Seller Account (*Cuenta Remunerada*):** Sellers average **5.41 active months**, with a wide gap between median GMV (**R$846**) and average GMV (**R$4,451**). Offering automatic daily yield with instant liquidity on idle balances incentivizes recurring mid-tier merchants to keep funds inside the platform ecosystem.
+
+### 3. Target Success Metrics (KPIs)
+* **Product Adoption Rate:** Percentage of eligible active sellers opting into receivables anticipation or remunerated balances within 30 days.
+* **Retained TPV:** Share of seller payouts remaining inside the platform account versus transferred out to external banks.
+* **90-Day Seller Retention Lift:** Cohort retention comparison between product adopters and non-adopters.
+
+---
+
 ## Dashboard
 
 The interactive Power BI report is structured into three analytical views:
@@ -50,19 +66,19 @@ Breakdown of payment methods by share of total payment value and average ticket 
 
 ## Tech Stack & Data Workflow
 
-* **Python (Pandas):** Data ingestion, cleaning, exploratory analysis, and CSV exports.
-* **DuckDB & SQL:** Analytical queries, aggregations, window functions, cohort/recurrence tracking, and Pareto calculations.
-* **Power BI:** Star-schema data modeling, DAX KPIs, and interactive dashboard design.
+- **Python (Pandas):** Data ingestion, cleaning, exploratory analysis, and CSV exports.
+- **DuckDB & SQL:** Analytical queries, aggregations, window functions, cohort/recurrence tracking, and Pareto calculations.
+- **Power BI:** Star-schema data modeling, DAX KPIs, and interactive dashboard design.
 
 **Pipeline:** `Raw Olist CSVs` ➔ `Python & DuckDB` ➔ `SQL Transformations` ➔ `6 Processed Datasets` ➔ `Power BI Dashboard`
 
 ### Processed Datasets
-* `monthly_performance.csv` — Time-series trends for GMV, orders, and active sellers.
-* `seller_performance.csv` — Aggregated revenue, order count, and ticket metrics per seller.
-* `seller_pareto.csv` — Cumulative GMV contribution and seller ranking.
-* `seller_recurrence.csv` — Active months, activity span, and selling consistency.
-* `seller_segmentation.csv` — Seller tiers grouped by volume and activity profile.
-* `payment_analysis.csv` — Transaction volume and value distribution by payment type.
+- `monthly_performance.csv` — Time-series trends for GMV, orders, and active sellers.
+- `seller_performance.csv` — Aggregated revenue, order count, and ticket metrics per seller.
+- `seller_pareto.csv` — Cumulative GMV contribution and seller ranking.
+- `seller_recurrence.csv` — Active months, activity span, and selling consistency.
+- `seller_segmentation.csv` — Seller tiers grouped by volume and activity profile.
+- `payment_analysis.csv` — Transaction volume and value distribution by payment type.
 
 ---
 
