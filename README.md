@@ -1,4 +1,4 @@
-# Seller Financial Insights — E-Commerce & Financial Analytics
+# Seller Financial Insights - E-Commerce & Financial Analytics
 
 An end-to-end analytics project built using the **Brazilian E-Commerce Public Dataset by Olist**. The goal is to evaluate seller performance, revenue concentration, business activity, and payment behavior to identify target segments for fintech products such as **working capital financing** and **receivables anticipation** (*adelanto de cobros*).
 
@@ -73,12 +73,12 @@ Breakdown of payment methods by share of total payment value and average ticket 
 **Pipeline:** `Raw Olist CSVs` ➔ `Python & DuckDB` ➔ `SQL Transformations` ➔ `6 Processed Datasets` ➔ `Power BI Dashboard`
 
 ### Processed Datasets
-- `monthly_performance.csv` — Time-series trends for GMV, orders, and active sellers.
-- `seller_performance.csv` — Aggregated revenue, order count, and ticket metrics per seller.
-- `seller_pareto.csv` — Cumulative GMV contribution and seller ranking.
-- `seller_recurrence.csv` — Active months, activity span, and selling consistency.
-- `seller_segmentation.csv` — Seller tiers grouped by volume and activity profile.
-- `payment_analysis.csv` — Transaction volume and value distribution by payment type.
+- `monthly_performance.csv` - Time-series trends for GMV, orders, and active sellers.
+- `seller_performance.csv` - Aggregated revenue, order count, and ticket metrics per seller.
+- `seller_pareto.csv` - Cumulative GMV contribution and seller ranking.
+- `seller_recurrence.csv` - Active months, activity span, and selling consistency.
+- `seller_segmentation.csv` - Seller tiers grouped by volume and activity profile.
+- `payment_analysis.csv` - Transaction volume and value distribution by payment type.
 
 ---
 
