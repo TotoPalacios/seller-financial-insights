@@ -1,202 +1,103 @@
-\# Seller Financial Insights - E-Commerce \& Financial Analytics
+# Seller Financial Insights — E-Commerce & Financial Analytics
 
+An end-to-end analytics project built using the **Brazilian E-Commerce Public Dataset by Olist**. The goal is to evaluate seller performance, revenue concentration, business activity, and payment behavior to identify target segments for fintech products such as **working capital financing** and **receivables anticipation** (*adelanto de cobros*).
 
+---
 
-An end-to-end analytics project built using the \*\*Brazilian E-Commerce Public Dataset by Olist\*\*. The goal is to understand seller performance, revenue concentration, business activity and payment behavior, and explore how these insights could help identify potential opportunities for financial products such as working capital financing and receivables anticipation (\*adelanto de cobros\*).
+## Business Objective
 
+Marketplace growth does not mean all sellers perform equally. While a small group drives the majority of total volume, others operate with lower tickets or irregular activity. From a financial and commercial perspective, this project answers three core questions:
 
+1. **Growth & Performance:** How have GMV, order volume, and active sellers evolved over time?
+2. **Seller Concentration & Activity:** What share of platform GMV comes from top sellers, and how consistently do they generate sales?
+3. **Payment Behavior & Financial Opportunities:** Which payment methods dominate transaction volume, and what does that imply for embedded financial services?
 
-\## Business Objective
+---
 
+## Key Findings
 
+| Metric / Dimension | Result | Business & Fintech Implication |
+| :--- | :--- | :--- |
+| **Revenue Concentration (Pareto)** | **17.95%** of sellers (533) generate **80%** of total GMV (top 20% = **82.29%**) | High-value core segment ideal for tailored credit lines and retention programs. |
+| **GMV Skewness** | Average GMV: **R$4,451** vs. Median GMV: **R$846** | Strong long-tail distribution; automated scoring is required to filter viable borrowers. |
+| **Seller Activity** | **5.41 active months** on average | Combining tenure/recurrence with GMV separates seasonal spikes from creditworthy merchants. |
+| **Payment Behavior** | **78.46%** Credit Card · **17.96%** Boleto | High credit card share creates a clear addressable market for receivables anticipation (*adelanto de cobros*). |
 
-Marketplace growth doesn't necessarily mean that all sellers are performing equally. Some generate a large share of total sales, while others have lower volumes or less consistent activity.
+> **Analytical Note:** These metrics identify high-potential seller segments for financial products; however, because the dataset lacks seller bank balances, operating costs, and net cash flows, actual financing eligibility cannot be measured directly.
 
+---
 
+## Dashboard
 
-From a financial and business perspective, this project focuses on three main questions:
+The interactive Power BI report is structured into three analytical views:
 
+### 1. Commercial Overview
+Platform-wide KPIs tracking total GMV, order volume, active sellers, and monthly growth trends.
 
+![Commercial Overview](assets/commercial_overview.png)
 
-1\. \*\*Growth \& Performance:\*\* How have GMV, order volume and the number of active sellers evolved over time?
+### 2. Seller Analysis
+Deep dive into GMV segmentation, recurrence metrics, revenue distribution, and the cumulative Pareto curve.
 
-2\. \*\*Seller Concentration \& Activity:\*\* How much of the platform's GMV comes from its top sellers? How consistently do sellers generate sales?
+![Seller Analysis](assets/seller_analysis.png)
 
-3\. \*\*Payment Behavior \& Financial Opportunities:\*\* Which payment methods account for the largest share of payment volume, and what could this tell us about potential financial services for sellers?
+### 3. Payment Analysis
+Breakdown of payment methods by share of total payment value and average ticket size.
 
+![Payment Analysis](assets/payment_analysis.png)
 
+---
 
-\## Tech Stack \& Data Workflow
+## Tech Stack & Data Workflow
 
+* **Python (Pandas):** Data ingestion, cleaning, exploratory analysis, and CSV exports.
+* **DuckDB & SQL:** Analytical queries, aggregations, window functions, cohort/recurrence tracking, and Pareto calculations.
+* **Power BI:** Star-schema data modeling, DAX KPIs, and interactive dashboard design.
 
+**Pipeline:** `Raw Olist CSVs` ➔ `Python & DuckDB` ➔ `SQL Transformations` ➔ `6 Processed Datasets` ➔ `Power BI Dashboard`
 
-\- \*\*Python (Pandas):\*\* Data handling, exploratory analysis and exporting results.
+### Processed Datasets
+* `monthly_performance.csv` — Time-series trends for GMV, orders, and active sellers.
+* `seller_performance.csv` — Aggregated revenue, order count, and ticket metrics per seller.
+* `seller_pareto.csv` — Cumulative GMV contribution and seller ranking.
+* `seller_recurrence.csv` — Active months, activity span, and selling consistency.
+* `seller_segmentation.csv` — Seller tiers grouped by volume and activity profile.
+* `payment_analysis.csv` — Transaction volume and value distribution by payment type.
 
-\- \*\*DuckDB \& SQL:\*\* Data querying, aggregations, window functions, seller recurrence and Pareto analysis.
+---
 
-\- \*\*Power BI:\*\* Data modeling, KPI tracking and interactive dashboard development.
+## Repository Structure
 
-
-
-The workflow is pretty straightforward:
-
-
-
-Raw Olist CSVs
-
-&#x20;     ↓
-
-Python \& DuckDB
-
-&#x20;     ↓
-
-SQL Analysis and Transformations
-
-&#x20;     ↓
-
-6 Processed CSV Files
-
-&#x20;     ↓
-
-Power BI Dashboard
-
-
-
-The analysis is organized into six datasets:
-
-
-
-\- `seller\_performance`
-
-\- `monthly\_performance`
-
-\- `seller\_pareto`
-
-\- `seller\_recurrence`
-
-\- `seller\_segmentation`
-
-\- `payment\_analysis`
-
-
-
-\## Key Findings
-
-
-
-\- \*\*Revenue concentration:\*\* The top 20% of sellers account for approximately \*\*82.29% of total GMV\*\*. Even more notably, just 533 sellers (17.95% of the seller base) are enough to reach 80% of total GMV.
-
-
-
-\- \*\*Differences in seller performance:\*\* The average seller generates significantly more GMV than the median seller. Median GMV is approximately \*\*R$846\*\*, compared to an average of \*\*R$4,451\*\*. This highlights how strongly sales are concentrated among a smaller group of sellers.
-
-
-
-\- \*\*Seller activity:\*\* Sellers record an average of \*\*5.41 active months\*\*. Looking at activity alongside GMV helps distinguish high-volume sellers from those with lower or less consistent sales.
-
-
-
-\- \*\*Payment behavior:\*\* Credit cards represent \*\*78.46% of total payment value\*\*, followed by boleto at \*\*17.96%\*\*. This provides a better understanding of how customers pay on the platform, although it does not directly show how or when sellers receive their money.
-
-
-
-These findings can help identify seller profiles worth exploring for financial products. However, the dataset does not include seller bank balances, operating costs or actual cash flow, so financing needs cannot be measured directly.
-
-
-
-\## Dashboard
-
-
-
-The Power BI dashboard is organized into three sections.
-
-
-
-\### 1. Commercial Overview
-
-
-
-A general view of platform performance, including total GMV, order volume, active sellers and monthly sales trends.
-
-
-
-\### 2. Seller Analysis
-
-
-
-A closer look at seller performance, including GMV segmentation, activity metrics, revenue distribution and the cumulative Pareto curve.
-
-
-
-\### 3. Payment Analysis
-
-
-
-An overview of payment methods, their share of total payment value and average payment amounts.
-
-
-
-\## Repository Structure
-
-
-
+```text
 seller-financial-insights/
-
 │
-
 ├── assets/
-
-│   ├── commercial\_overview.png
-
-│   ├── seller\_analysis.png
-
-│   └── payment\_analysis.png
-
+│   ├── commercial_overview.png
+│   ├── seller_analysis.png
+│   └── payment_analysis.png
 │
-
 ├── data/
-
 │   ├── raw/
-
 │   └── processed/
-
-│       ├── seller\_performance.csv
-
-│       ├── monthly\_performance.csv
-
-│       ├── seller\_pareto.csv
-
-│       ├── seller\_recurrence.csv
-
-│       ├── seller\_segmentation.csv
-
-│       └── payment\_analysis.csv
-
+│       ├── seller_performance.csv
+│       ├── monthly_performance.csv
+│       ├── seller_pareto.csv
+│       ├── seller_recurrence.csv
+│       ├── seller_segmentation.csv
+│       └── payment_analysis.csv
 │
-
 ├── dashboard/
-
-│   ├── seller\_financial\_insights.pbix
-
-│   └── seller\_financial\_insights.pdf
-
+│   ├── seller_financial_insights.pbix
+│   └── seller_financial_insights.pdf
 │
-
 ├── analysis.py
-
 └── README.md
+```
 
+---
 
+## How to Explore
 
-
-
-\## How to Explore
-
-
-
-1\. \*\*Power BI Dashboard:\*\* Download `seller\_financial\_insights.pbix` from the `dashboard/` folder and open it using Power BI Desktop.
-
-2\. \*\*PDF Report:\*\* Open `seller\_financial\_insights.pdf` for a static version of the dashboard.
-
-3\. \*\*Analysis:\*\* Explore `analysis.py` to review the SQL queries, calculations and data processing workflow.
-
+1. **Interactive Dashboard:** Download `dashboard/seller_financial_insights.pbix` and open it with Power BI Desktop.
+2. **Static Report:** Open `dashboard/seller_financial_insights.pdf` for a quick visual walkthrough.
+3. **Code & SQL Logic:** Inspect `analysis.py` to review the DuckDB queries, window functions, and data transformations.
